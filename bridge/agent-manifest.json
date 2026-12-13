@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "agenttrust_registry"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

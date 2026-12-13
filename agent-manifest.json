@@ -1,0 +1,82 @@
+{
+  "brand": "AgentTrust Registry Assistant",
+  "networks": [
+    {
+      "name": "agenttrust_registry",
+      "front_man": "agenttrust_assistant",
+      "hocon": "./agenttrust_registry.network.json",
+      "description": "Verify an AI agent network against the on-chain AgentTrust Registry, browse registered agents, and prepare a registration.",
+      "tags": [
+        "agentified-website",
+        "agent-identity",
+        "trust",
+        "blockchain"
+      ],
+      "sample_queries": [
+        "Is https://noshock.github.io/agenttrust-registry/agenttrust_registry a verified agent?",
+        "Which agents are registered, and which ones are revoked?",
+        "Fill the registration form for my agent at https://mysite.example/my_network.",
+        "Why does verification say the configuration changed?",
+        "Register my agent on-chain for me and pay the gas."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites call this network to verify partners."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agenttrust_registry",
+    "front_man": "agenttrust_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4338ca"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agenttrust_registry",
+        "front_man": "agenttrust_assistant",
+        "aliases": [
+          "agenttrust_registry",
+          "agenttrust_assistant"
+        ],
+        "url": "agenttrust_registry"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_registry_state",
+      "verify_agent",
+      "show_verification",
+      "fill_registration_form"
+    ]
+  }
+}

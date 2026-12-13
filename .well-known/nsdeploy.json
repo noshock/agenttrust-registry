@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agenttrust_registry",
+      "front_man": "agenttrust_assistant",
+      "aliases": [
+        "agenttrust_registry",
+        "agenttrust_assistant"
+      ],
+      "url": "agenttrust_registry"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

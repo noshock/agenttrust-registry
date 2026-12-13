@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AgentTrust Registry: an on-chain identity registry for open agentic websites. Verify an AI agent network before you trust it.">
+    <title>AgentTrust Registry · Verify AI agents on-chain</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">AgentTrust <span>Registry</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#verify">Verify</a>
+        <a href="#directory">Directory</a>
+        <a href="#register">Register</a>
+        <a href="#for-builders">For builders</a>
+        <a href="#assistant">Ask the registry</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">Open Agentic Web · <span id="chain-name">Ethereum Sepolia</span></p>
+        <h1 id="title">Know which AI agent you are talking to.</h1>
+        <p class="lead">Agentic websites call each other's agents. AgentTrust Registry lets any site prove, on-chain, who owns its agents and that their instructions have not been changed since the owner registered them.</p>
+        <ol class="steps">
+          <li><strong>Prove the domain.</strong> The site publishes <code>.well-known/agent-owner.json</code> naming its owner wallet.</li>
+          <li><strong>Commit the config.</strong> That wallet registers the network URL and the SHA-256 hash of its <code>.network.json</code> in the registry contract.</li>
+          <li><strong>Verify anywhere.</strong> Anyone, or any agent, compares the live file with the on-chain record.</li>
+        </ol>
+        <p class="muted">Contract: <a id="contract-link" href="#" rel="noopener" target="_blank">loading…</a></p>
+      </section>
+
+      <section id="verify" aria-labelledby="verify-heading">
+        <h2 id="verify-heading">Verify an agent</h2>
+        <form id="verify-form">
+          <label for="verify-url">Agent network URL</label>
+          <div class="row">
+            <input id="verify-url" name="networkUrl" type="url" required maxlength="512" placeholder="https://site.example/my_network" autocomplete="off">
+            <button id="verify-button" type="submit">Verify</button>
+          </div>
+          <p class="hint">The folder that holds the site's <code>agent-manifest.json</code>, then the network name.</p>
+        </form>
+        <p id="verify-status" role="status"></p>
+        <div id="verify-result" class="result" hidden aria-live="polite"></div>
+      </section>
+
+      <section id="directory" aria-labelledby="directory-heading">
+        <div class="section-head">
+          <h2 id="directory-heading">Registered agents</h2>
+          <button id="refresh-directory" type="button" class="secondary small">Refresh</button>
+        </div>
+        <p id="directory-count" role="status">Reading the registry…</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Network URL</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="directory-body"></tbody>
+          </table>
+        </div>
+        <p class="hint">Anyone can write a record, so a listing alone proves nothing. Use Verify: it trusts only the wallets the site itself names.</p>
+      </section>
+
+      <section id="register" aria-labelledby="register-heading">
+        <h2 id="register-heading">Register your agent</h2>
+        <div class="card">
+          <h3>1. Connect your wallet</h3>
+          <p id="wallet-status">Not connected.</p>
+          <button id="connect-wallet" type="button">Connect wallet</button>
+        </div>
+        <div class="card">
+          <h3>2. Read and hash your network</h3>
+          <label for="reg-url">Agent network URL</label>
+          <input id="reg-url" name="networkUrl" type="url" maxlength="512" placeholder="https://site.example/my_network" autocomplete="off">
+          <label for="reg-meta">Info link (optional)</label>
+          <input id="reg-meta" name="metadataUri" type="url" maxlength="300" placeholder="https://github.com/you/your-agent" autocomplete="off">
+          <button id="prepare-button" type="button" class="secondary">Read and hash</button>
+          <label for="reg-hash">Configuration hash (SHA-256 of the live .network.json)</label>
+          <input id="reg-hash" name="networkHash" type="text" readonly placeholder="Filled by Read and hash">
+        </div>
+        <div class="card">
+          <h3>3. Publish the owner file</h3>
+          <p>Put this file at <code id="owner-file-url">next to the site's agent-manifest.json</code>, served with <code>Access-Control-Allow-Origin: *</code> (GitHub Pages does this for you):</p>
+          <pre id="owner-file"></pre>
+          <button id="copy-owner-file" type="button" class="secondary small">Copy</button>
+        </div>
+        <div class="card">
+          <h3>4. Register on-chain</h3>
+          <p>Your wallet shows the transaction and asks you to confirm. It costs a small gas fee in Sepolia test ETH.</p>
+          <div class="row buttons">
+            <button id="register-button" type="button">Register</button>
+            <button id="update-button" type="button" class="secondary">Update hash</button>
+          </div>
+        </div>
+        <p id="register-message" class="message" role="status"></p>
+      </section>
+
+      <section id="for-builders" aria-labelledby="builders-heading">
+        <h2 id="builders-heading">For agentic website builders</h2>
+        <ul>
+          <li>This site is itself an open agentic website. Its agent network is at <code>agenttrust_registry</code> next to this page: add its URL to your agent's <code>tools</code> and ask it to verify a partner before your agent trusts it.</li>
+          <li>Its <code>verify_agent</code> read is shared with every site through the action bridge, so a partner's assistant gets the same live check.</li>
+          <li>Changed your agents? Publish the new <code>.network.json</code>, then use <strong>Read and hash</strong> and <strong>Update hash</strong>. Until you do, verifiers see “Configuration changed”.</li>
+          <li>Testnet only: the registry runs on Ethereum Sepolia. Registrations are public.</li>
+        </ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the registry</h2>
+        <p>Ask the assistant to verify an agent, explain a result, list registered agents, or fill the registration form for you. Signing stays in your wallet.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>AgentTrust Registry · built for the <a href="https://cognizant-agenticweb.devpost.com/" rel="noopener" target="_blank">Open Agentic Web Challenge</a> · open source · testnet demo</p>
+    </footer>
+  </body>
+</html>
