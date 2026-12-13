@@ -229,6 +229,14 @@ export class RegistryPage {
       await tx.wait();
       await this.refreshDirectory();
       this.renderDirectory();
+      // The public endpoint the page reads from can lag the wallet's by a block or two,
+      // so read the directory again a little later.
+      for (const delay of [4000, 12000]) {
+        setTimeout(async () => {
+          await this.refreshDirectory();
+          this.renderDirectory();
+        }, delay);
+      }
       return { ok: true, txHash: tx.hash };
     } catch (error) {
       return { ok: false, reason: explainTxError(error) };
