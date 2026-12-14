@@ -1,0 +1,20 @@
+{
+  "name": "agenttrust-registry-contract",
+  "version": "1.0.0",
+  "description": "AgentRegistry: on-chain identity registry for open agentic websites",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0",
+    "solc": "^0.8.24"
+  }
+}

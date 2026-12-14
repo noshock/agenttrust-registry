@@ -1,0 +1,12 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contract": "AgentRegistry",
+  "address": "0x8521e6F7BAdD6Be011105BeF787EfBcc8dDf72aF",
+  "deployer": "0xDA74C7671f980F25d47542CAF1BE4bE371EEe1Cb",
+  "txHash": "0x5a79e06715d1a0c926d8924f5c572178a2118386aaea193706669e856f9ac13f",
+  "block": 12322410,
+  "compiler": "0.8.24+commit.e11b9ed9, optimizer 200 runs, evm paris",
+  "verified": ["Sourcify", "Blockscout"],
+  "explorer": "https://eth-sepolia.blockscout.com/address/0x8521e6F7BAdD6Be011105BeF787EfBcc8dDf72aF"
+}

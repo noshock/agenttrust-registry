@@ -54,13 +54,13 @@ first gets a separate record that verifiers ignore: only wallets the site itself
 
 `AgentRegistry` on Ethereum Sepolia:
 [`0x8521e6F7BAdD6Be011105BeF787EfBcc8dDf72aF`](https://eth-sepolia.blockscout.com/address/0x8521e6F7BAdD6Be011105BeF787EfBcc8dDf72aF)
-(source verified on Blockscout and Sourcify). Solidity source, Hardhat tests (11) and deploy
-script are in the contract project.
+(source verified on Blockscout and Sourcify). The Solidity source, 11 Hardhat tests and the deploy
+script are in [`contract/`](contract/).
 
 ## Run it locally
 
 ```shell
-# 1. A local chain with the contract (in the contract project)
+# 1. A local chain with the contract (in contract/)
 npx hardhat node
 npx hardhat run scripts/deploy.js --network localhost
 
@@ -76,7 +76,7 @@ Without those parameters the page reads Sepolia through public RPC endpoints (`j
 ## Tests
 
 ```shell
-npx hardhat node                    # in the contract project, on 127.0.0.1:8545
+npx hardhat node                    # in contract/, on 127.0.0.1:8545
 node --test "tests/*.test.mjs"      # in this folder
 node <agentic-web>/skills/agentify-website/scripts/build_network.mjs agenttrust_registry.hocon --manifest agent-manifest.json --check
 ```
